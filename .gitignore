@@ -40,3 +40,6 @@ next-env.d.ts
 /prisma/migrations
 *.db
 *.db-journal
+
+# playwright mcp screenshots
+.playwright-mcp/

@@ -10,7 +10,6 @@ export {
   type Technology,
   type CategorizedTechStack,
   type AnalyzeWebsiteResult,
-  type WappalyzerResponse,
 } from './wappalyzer';
 
 // AI service

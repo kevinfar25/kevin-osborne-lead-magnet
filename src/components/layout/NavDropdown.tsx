@@ -18,7 +18,7 @@ export function NavDropdown({ isOpen, items }: NavDropdownProps) {
 
   return (
     <div className="absolute top-full left-0 pt-2 w-72">
-      <div className="glass-card rounded-xl p-2 shadow-2xl">
+      <div className="bg-[#12121a]/95 backdrop-blur-xl border border-[var(--border)] rounded-xl p-2 shadow-2xl">
         {items.map((item) => (
           <Link
             key={item.label}

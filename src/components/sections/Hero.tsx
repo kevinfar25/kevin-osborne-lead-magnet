@@ -33,7 +33,7 @@ export function Hero() {
           <div className="flex flex-wrap gap-6 md:gap-8 pt-4 animate-fade-up stagger-2">
             <TrustIndicator value="10,000+" label="businesses helped" />
             <TrustIndicator value="500+" label="software reviews" />
-            <TrustIndicator value="Free" label="no signup required" />
+            <TrustIndicator value="2 min" label="to complete" />
           </div>
         </div>
 

@@ -1,18 +1,26 @@
-/* Report content styles */
+/* Report content styles - Dark Theme */
+.reportContent {
+  padding: 2rem;
+  background: var(--bg-card);
+  border-radius: 0.75rem;
+}
+
 .reportContent :global(h1) {
   font-size: 2rem;
   font-weight: 700;
   margin-top: 2rem;
   margin-bottom: 1rem;
-  color: #0f172a;
+  color: var(--text-primary);
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: 0.5rem;
 }
 
 .reportContent :global(h2) {
   font-size: 1.5rem;
   font-weight: 600;
-  margin-top: 1.5rem;
+  margin-top: 2rem;
   margin-bottom: 0.75rem;
-  color: #1e293b;
+  color: var(--accent);
 }
 
 .reportContent :global(h3) {
@@ -20,13 +28,21 @@
   font-weight: 600;
   margin-top: 1.25rem;
   margin-bottom: 0.5rem;
-  color: #334155;
+  color: var(--text-primary);
+}
+
+.reportContent :global(h4) {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-top: 1rem;
+  margin-bottom: 0.5rem;
+  color: var(--text-secondary);
 }
 
 .reportContent :global(p) {
   margin-bottom: 1rem;
   line-height: 1.75;
-  color: #475569;
+  color: var(--text-secondary);
 }
 
 .reportContent :global(ul),
@@ -38,42 +54,152 @@
 .reportContent :global(li) {
   margin-bottom: 0.5rem;
   line-height: 1.75;
+  color: var(--text-secondary);
 }
 
 .reportContent :global(a) {
-  color: #2563eb;
+  color: var(--accent);
   text-decoration: underline;
+}
+
+.reportContent :global(a:hover) {
+  color: var(--accent-hover);
 }
 
 .reportContent :global(strong) {
   font-weight: 600;
-  color: #1e293b;
+  color: var(--text-primary);
 }
 
 .reportContent :global(blockquote) {
-  border-left: 4px solid #e2e8f0;
+  border-left: 4px solid var(--accent);
   padding-left: 1rem;
   margin: 1.5rem 0;
   font-style: italic;
-  color: #64748b;
+  color: var(--text-muted);
+  background: var(--bg-card);
+  padding: 1rem;
+  border-radius: 0 0.5rem 0.5rem 0;
 }
 
+/* Table styling - Dark theme with good contrast */
 .reportContent :global(table) {
   width: 100%;
   border-collapse: collapse;
   margin: 1.5rem 0;
-}
-
-.reportContent :global(th),
-.reportContent :global(td) {
-  border: 1px solid #e2e8f0;
-  padding: 0.75rem;
-  text-align: left;
+  background: var(--bg-card);
+  border-radius: 0.5rem;
+  overflow: hidden;
 }
 
 .reportContent :global(th) {
-  background-color: #f8fafc;
-  font-weight: 600;
+  background: var(--accent);
+  color: var(--bg-primary);
+  font-weight: 700;
+  padding: 1rem;
+  text-align: left;
+  border: 1px solid var(--border);
+}
+
+.reportContent :global(td) {
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+}
+
+.reportContent :global(tr:nth-child(even)) {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.reportContent :global(tr:hover) {
+  background: rgba(0, 212, 170, 0.05);
+}
+
+/* Section styling */
+.reportContent :global(section) {
+  margin: 2rem 0;
+  padding: 1.5rem;
+  background: var(--bg-card);
+  border-radius: 0.75rem;
+  border: 1px solid var(--border);
+}
+
+/* Recommendation cards */
+.reportContent :global(.recommendation-card) {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  margin: 1rem 0;
+}
+
+/* CTA box and recommendation boxes - override any inline styles */
+.reportContent :global(.cta-box),
+.reportContent :global(.recommendation-box),
+.reportContent :global(.primary-recommendation),
+.reportContent :global([style*="background"]),
+.reportContent :global(div[style*="#"]),
+.reportContent :global(div[style*="rgb"]) {
+  background: var(--bg-card) !important;
+  border: 2px solid var(--accent);
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  margin: 2rem 0;
+}
+
+.reportContent :global(.cta-box) h3,
+.reportContent :global(.cta-box) h4,
+.reportContent :global(.recommendation-box) h3,
+.reportContent :global(.recommendation-box) h4,
+.reportContent :global(.primary-recommendation) h3,
+.reportContent :global(.primary-recommendation) h4,
+.reportContent :global(div[style*="background"]) h3,
+.reportContent :global(div[style*="background"]) h4 {
+  color: var(--accent) !important;
+}
+
+.reportContent :global(.cta-box) p,
+.reportContent :global(.recommendation-box) p,
+.reportContent :global(.primary-recommendation) p,
+.reportContent :global(div[style*="background"]) p {
+  color: var(--text-secondary) !important;
+}
+
+.reportContent :global(.cta-box) strong,
+.reportContent :global(.recommendation-box) strong,
+.reportContent :global(.primary-recommendation) strong,
+.reportContent :global(div[style*="background"]) strong {
+  color: var(--text-primary) !important;
+}
+
+/* Force all divs with inline background to use dark theme */
+.reportContent :global(div) {
+  background-color: transparent !important;
+}
+
+/* But keep card backgrounds */
+.reportContent :global(.cta-box),
+.reportContent :global(.recommendation-box),
+.reportContent :global(.recommendation-card),
+.reportContent :global(section) {
+  background-color: var(--bg-card) !important;
+}
+
+/* Code/pre styling */
+.reportContent :global(code) {
+  background: var(--bg-card);
+  color: var(--accent);
+  padding: 0.2rem 0.4rem;
+  border-radius: 0.25rem;
+  font-family: monospace;
+}
+
+.reportContent :global(pre) {
+  background: var(--bg-card);
+  padding: 1rem;
+  border-radius: 0.5rem;
+  overflow-x: auto;
+  border: 1px solid var(--border);
 }
 
 /* Print styles */
@@ -83,6 +209,33 @@
   }
 
   .reportContent {
-    page-break-inside: avoid;
+    background: white !important;
+    color: black !important;
+  }
+
+  .reportContent :global(h1),
+  .reportContent :global(h2),
+  .reportContent :global(h3),
+  .reportContent :global(h4) {
+    color: black !important;
+  }
+
+  .reportContent :global(p),
+  .reportContent :global(li),
+  .reportContent :global(td) {
+    color: #333 !important;
+  }
+
+  .reportContent :global(th) {
+    background: #00d4aa !important;
+    color: black !important;
+  }
+
+  .reportContent :global(table) {
+    background: white !important;
+  }
+
+  .reportContent :global(td) {
+    border-color: #ccc !important;
   }
 }

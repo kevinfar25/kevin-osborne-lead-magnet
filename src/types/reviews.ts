@@ -82,6 +82,14 @@ export interface BusinessIdea {
   startupCost: CostLevel;
   profitPotential: CostLevel;
   category: BusinessIdeaCategory;
+  // Extended content for detail pages
+  overview?: string;
+  gettingStarted?: string[];
+  keyRequirements?: string[];
+  potentialChallenges?: string[];
+  successTips?: string[];
+  estimatedInvestment?: string;
+  timeToProfit?: string;
 }
 
 /**

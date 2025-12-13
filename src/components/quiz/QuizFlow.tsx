@@ -48,15 +48,15 @@ export function QuizFlow() {
     setError(null);
 
     try {
-      const response = await fetch('/api/submit-quiz', {
+      const response = await fetch('/api/leads', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
           email: data.email,
-          websiteUrl: data.websiteUrl,
-          answers,
+          website: data.websiteUrl,
+          quizAnswers: answers,
         }),
       });
 
@@ -66,10 +66,10 @@ export function QuizFlow() {
       }
 
       const result = await response.json();
-      setSubmissionId(result.id);
+      setSubmissionId(result.leadId);
 
       // Start polling for analysis completion
-      pollAnalysisStatus(result.id);
+      pollAnalysisStatus(result.leadId);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'An error occurred');
       setState('capture');
@@ -82,7 +82,7 @@ export function QuizFlow() {
 
     const poll = async () => {
       try {
-        const response = await fetch(`/api/submission-status/${id}`);
+        const response = await fetch(`/api/leads/${id}/status`);
 
         if (!response.ok) {
           throw new Error('Failed to check submission status');
@@ -90,10 +90,10 @@ export function QuizFlow() {
 
         const data = await response.json();
 
-        if (data.status === 'completed') {
+        if (data.status === 'COMPLETED') {
           setReportUrl(`/report/${id}`);
           setState('complete');
-        } else if (data.status === 'failed') {
+        } else if (data.status === 'FAILED') {
           throw new Error('Analysis failed. Please try again.');
         } else if (attempts < maxAttempts) {
           attempts++;

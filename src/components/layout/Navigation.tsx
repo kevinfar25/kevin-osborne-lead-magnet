@@ -3,22 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { NavDropdown } from './NavDropdown';
-
-const softwareCategories = [
-  { label: 'CRM Software', href: '#software-reviews', description: 'Customer relationship management' },
-  { label: 'Email Marketing', href: '#software-reviews', description: 'Email automation tools' },
-  { label: 'Project Management', href: '#software-reviews', description: 'Team collaboration tools' },
-  { label: 'Analytics', href: '#software-reviews', description: 'Data and insights platforms' },
-  { label: 'Accounting', href: '#software-reviews', description: 'Financial management software' },
-  { label: 'E-commerce', href: '#software-reviews', description: 'Online store platforms' },
-];
-
-const financialCategories = [
-  { label: 'Credit Cards', href: '#financial-reviews', description: 'Business credit cards' },
-  { label: 'Business Loans', href: '#financial-reviews', description: 'Funding options' },
-  { label: 'Insurance', href: '#financial-reviews', description: 'Business insurance' },
-  { label: 'Payment Processing', href: '#financial-reviews', description: 'Accept payments online' },
-];
+import { softwareDropdownItems, financialDropdownItems } from '@/config/navigation';
 
 export function Navigation() {
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
@@ -44,7 +29,7 @@ export function Navigation() {
         </button>
         <NavDropdown
           isOpen={activeDropdown === 'software'}
-          items={softwareCategories}
+          items={softwareDropdownItems}
         />
       </div>
 
@@ -67,13 +52,13 @@ export function Navigation() {
         </button>
         <NavDropdown
           isOpen={activeDropdown === 'financial'}
-          items={financialCategories}
+          items={financialDropdownItems}
         />
       </div>
 
       {/* Business Ideas Link */}
       <Link
-        href="#business-ideas"
+        href="/blog/business-ideas"
         className="px-4 py-2 text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors rounded-lg hover:bg-white/5"
       >
         Business Ideas

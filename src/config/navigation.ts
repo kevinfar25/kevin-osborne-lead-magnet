@@ -5,24 +5,24 @@ import type { NavigationItem } from '@/types/reviews';
  */
 export const softwareDropdownItems: NavigationItem[] = [
   {
-    label: 'CRM Software',
-    href: '/software/crm',
-    description: 'Manage customer relationships and sales pipelines',
+    label: 'All Software Reviews',
+    href: '/blog/software-reviews',
+    description: 'Browse all software reviews and comparisons',
   },
   {
-    label: 'Email Marketing',
-    href: '/software/email-marketing',
-    description: 'Automate campaigns and grow your subscriber list',
+    label: 'HubSpot CRM Review',
+    href: '/blog/software-reviews/hubspot-crm-review',
+    description: 'In-depth review for small businesses',
   },
   {
-    label: 'Project Management',
-    href: '/software/project-management',
-    description: 'Organize tasks, teams, and workflows efficiently',
+    label: 'Best Project Management Tools',
+    href: '/blog/software-reviews/best-project-management-tools',
+    description: 'Top 10 tools for remote teams',
   },
   {
-    label: 'Analytics',
-    href: '/software/analytics',
-    description: 'Track performance and make data-driven decisions',
+    label: 'Email Marketing Comparison',
+    href: '/blog/software-reviews/email-marketing-comparison',
+    description: 'Mailchimp vs ConvertKit vs ActiveCampaign',
   },
 ];
 
@@ -31,23 +31,23 @@ export const softwareDropdownItems: NavigationItem[] = [
  */
 export const financialDropdownItems: NavigationItem[] = [
   {
-    label: 'Credit Cards',
-    href: '/financial/credit-cards',
-    description: 'Business credit cards with rewards and benefits',
+    label: 'All Financial Reviews',
+    href: '/blog/financial-reviews',
+    description: 'Browse all financial product reviews',
   },
   {
-    label: 'Business Loans',
-    href: '/financial/business-loans',
-    description: 'Funding options for growth and expansion',
+    label: 'Best Business Credit Cards',
+    href: '/blog/financial-reviews/best-business-credit-cards',
+    description: 'Maximize your rewards in 2024',
   },
   {
-    label: 'Insurance',
-    href: '/financial/insurance',
-    description: 'Protect your business with the right coverage',
+    label: 'Small Business Loans Guide',
+    href: '/blog/financial-reviews/small-business-loans-guide',
+    description: 'Complete funding guide',
   },
   {
-    label: 'Payment Processing',
-    href: '/financial/payment-processing',
-    description: 'Accept payments seamlessly online and in-store',
+    label: 'Payment Processing Comparison',
+    href: '/blog/financial-reviews/payment-processing-comparison',
+    description: 'Square vs Stripe vs PayPal',
   },
 ];

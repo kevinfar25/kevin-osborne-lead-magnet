@@ -1,7 +1,7 @@
 import type { BusinessIdea } from '@/types/reviews';
 
 /**
- * Mock business ideas data for entrepreneurship content
+ * Business ideas data with full content for detail pages
  */
 export const businessIdeas: BusinessIdea[] = [
   {
@@ -14,6 +14,40 @@ export const businessIdeas: BusinessIdea[] = [
     startupCost: 'low',
     profitPotential: 'medium',
     category: 'online',
+    overview: `Dropshipping is an e-commerce business model where you sell products without ever handling inventory. When a customer places an order, you purchase the item from a third-party supplier who ships it directly to the customer. This eliminates the need for warehousing, reduces upfront costs, and allows you to offer a wide variety of products.
+
+The key to success in dropshipping lies in finding reliable suppliers, selecting profitable niches, and mastering digital marketing. While margins can be thin, successful dropshippers scale by focusing on high-volume sales and building strong brand identities.`,
+    gettingStarted: [
+      'Research and select a profitable niche with good demand and reasonable competition',
+      'Find reliable suppliers through platforms like AliExpress, Oberlo, or Spocket',
+      'Set up your online store using Shopify, WooCommerce, or similar platforms',
+      'Create compelling product listings with high-quality images and descriptions',
+      'Develop a marketing strategy focusing on social media ads and SEO',
+      'Set up customer service systems and establish return policies',
+    ],
+    keyRequirements: [
+      'E-commerce platform subscription ($29-299/month)',
+      'Marketing budget for ads ($500-2000/month to start)',
+      'Basic understanding of digital marketing',
+      'Customer service capabilities',
+      'Legal business registration',
+    ],
+    potentialChallenges: [
+      'Thin profit margins (typically 15-30%)',
+      'High competition in popular niches',
+      'Supplier reliability and shipping times',
+      'Customer service issues from quality control',
+      'Building brand trust and loyalty',
+    ],
+    successTips: [
+      'Focus on a specific niche rather than selling everything',
+      'Build a brand, not just a store',
+      'Test products with small ad budgets before scaling',
+      'Prioritize customer experience and fast response times',
+      'Consider private labeling as you grow',
+    ],
+    estimatedInvestment: '$500 - $2,000',
+    timeToProfit: '3-6 months',
   },
   {
     id: 'local-coffee-shop',
@@ -25,6 +59,45 @@ export const businessIdeas: BusinessIdea[] = [
     startupCost: 'high',
     profitPotential: 'medium',
     category: 'brick-and-mortar',
+    overview: `Opening a local coffee shop is about creating more than just a place to grab coffee—it's about building a community hub where people want to spend time. Successful coffee shops combine quality beverages, comfortable atmosphere, and genuine hospitality to create loyal customers who visit daily.
+
+While the startup costs are significant and the work is demanding, owning a coffee shop can be incredibly rewarding. You'll become a fixture in your community, create jobs, and build something tangible that brings people together.`,
+    gettingStarted: [
+      'Develop a detailed business plan with financial projections',
+      'Secure funding through loans, investors, or personal savings',
+      'Find the perfect location with good foot traffic and visibility',
+      'Obtain all necessary permits and licenses',
+      'Design your space for both functionality and ambiance',
+      'Source quality coffee beans and establish supplier relationships',
+      'Hire and train baristas who share your passion',
+      'Create a menu that balances classics with unique offerings',
+    ],
+    keyRequirements: [
+      'Commercial space lease ($2,000-10,000/month depending on location)',
+      'Equipment (espresso machines, grinders, refrigeration) - $20,000-50,000',
+      'Initial inventory and supplies - $5,000-10,000',
+      'Renovations and decor - $10,000-50,000',
+      'Business licenses and permits',
+      'Staff wages and training',
+    ],
+    potentialChallenges: [
+      'High initial capital requirements',
+      'Intense competition from chains and other independents',
+      'Staffing challenges and training costs',
+      'Managing food costs and waste',
+      'Long hours, especially in the early stages',
+      'Seasonal fluctuations in business',
+    ],
+    successTips: [
+      'Location is everything—invest time in finding the right spot',
+      'Focus on quality over quantity in your menu',
+      'Build relationships with your regular customers',
+      'Create a unique atmosphere that sets you apart',
+      'Consider adding food items to increase average ticket size',
+      'Use social media to build community and announce specials',
+    ],
+    estimatedInvestment: '$80,000 - $300,000',
+    timeToProfit: '12-24 months',
   },
   {
     id: 'digital-marketing-agency',
@@ -36,6 +109,43 @@ export const businessIdeas: BusinessIdea[] = [
     startupCost: 'low',
     profitPotential: 'high',
     category: 'online',
+    overview: `A digital marketing agency helps businesses attract customers through online channels. Services typically include search engine optimization (SEO), pay-per-click advertising (PPC), social media management, content marketing, email marketing, and web analytics.
+
+The beauty of this business is its scalability and low overhead. You can start as a solo freelancer and grow into a full-service agency with a team of specialists. As businesses increasingly shift their marketing budgets online, demand for digital marketing expertise continues to grow.`,
+    gettingStarted: [
+      'Define your niche and service offerings',
+      'Build your own online presence as a portfolio',
+      'Get certified in key platforms (Google Ads, Meta, HubSpot)',
+      'Start with freelance work to build case studies',
+      'Develop pricing packages and service agreements',
+      'Create systems for client onboarding and reporting',
+      'Network and build referral relationships',
+    ],
+    keyRequirements: [
+      'Strong knowledge of digital marketing channels',
+      'Project management and communication skills',
+      'Basic website and landing page design',
+      'Analytics and reporting capabilities',
+      'Professional website and portfolio',
+      'Software subscriptions (SEO tools, scheduling, analytics) - $200-500/month',
+    ],
+    potentialChallenges: [
+      'Proving ROI to clients',
+      'Keeping up with platform changes and algorithm updates',
+      'Managing client expectations',
+      'Cash flow with monthly retainer cycles',
+      'Finding and retaining skilled team members',
+    ],
+    successTips: [
+      'Specialize in a specific industry or service to stand out',
+      'Document everything and create SOPs early',
+      'Focus on results and be transparent with reporting',
+      'Build long-term retainer relationships over one-off projects',
+      'Invest in your own marketing as a demonstration of skills',
+      'Consider white-labeling services to other agencies',
+    ],
+    estimatedInvestment: '$1,000 - $5,000',
+    timeToProfit: '1-3 months',
   },
   {
     id: 'freelance-consulting',
@@ -47,6 +157,42 @@ export const businessIdeas: BusinessIdea[] = [
     startupCost: 'low',
     profitPotential: 'high',
     category: 'side-hustle',
+    overview: `Freelance consulting allows you to monetize your professional expertise by advising businesses on specific challenges. Whether you're an expert in finance, technology, marketing, HR, or operations, there are businesses willing to pay for your knowledge and guidance.
+
+This is one of the lowest-barrier business models because you're selling what you already know. The key is positioning yourself as an expert, building credibility, and developing a steady pipeline of clients. Many consultants start while employed full-time and transition to full-time consulting once they've built a client base.`,
+    gettingStarted: [
+      'Identify your area of expertise and target market',
+      'Define your service offerings and deliverables',
+      'Set your hourly or project-based rates',
+      'Create a simple website or LinkedIn profile showcasing your expertise',
+      'Reach out to your professional network for initial clients',
+      'Develop proposal and contract templates',
+      'Set up invoicing and accounting systems',
+    ],
+    keyRequirements: [
+      'Deep expertise in a specific field',
+      'Professional network and reputation',
+      'Communication and presentation skills',
+      'Basic business infrastructure (website, contracts, invoicing)',
+      'Liability insurance (recommended)',
+    ],
+    potentialChallenges: [
+      'Inconsistent income, especially early on',
+      'Finding and maintaining a client pipeline',
+      'Scope creep and project management',
+      'Isolation from working alone',
+      'No employee benefits',
+    ],
+    successTips: [
+      'Start consulting while still employed to build runway',
+      'Focus on a specific niche to command higher rates',
+      'Build thought leadership through content and speaking',
+      'Always be networking and asking for referrals',
+      'Consider productizing your services for scalability',
+      'Track your time carefully and adjust pricing accordingly',
+    ],
+    estimatedInvestment: '$100 - $1,000',
+    timeToProfit: '1-2 months',
   },
   {
     id: 'mobile-car-detailing',
@@ -58,6 +204,44 @@ export const businessIdeas: BusinessIdea[] = [
     startupCost: 'medium',
     profitPotential: 'medium',
     category: 'side-hustle',
+    overview: `Mobile car detailing is a service-based business where you bring professional car cleaning and restoration services directly to customers. Unlike traditional car washes, detailing involves thorough cleaning, restoration, and finishing of a vehicle to produce a show-quality level of detail.
+
+The mobile model eliminates the need for expensive real estate and allows you to serve customers at their convenience. With relatively low startup costs and strong demand, this is an excellent business for entrepreneurs who enjoy hands-on work and want to start small and grow.`,
+    gettingStarted: [
+      'Research detailing techniques and consider getting certified',
+      'Purchase quality equipment (pressure washer, vacuum, buffers)',
+      'Stock up on professional-grade cleaning products',
+      'Set up a reliable vehicle to transport your equipment',
+      'Create service packages at different price points',
+      'Build a website and social media presence',
+      'Start with friends from family to build before/after photos',
+      'Register your business and get insurance',
+    ],
+    keyRequirements: [
+      'Reliable vehicle for transporting equipment',
+      'Professional detailing equipment ($2,000-5,000)',
+      'Quality cleaning products and supplies',
+      'Business insurance',
+      'Water source solution (tank or customer access)',
+      'Scheduling and payment processing system',
+    ],
+    potentialChallenges: [
+      'Weather dependency',
+      'Physical demands of the work',
+      'Seasonal fluctuations',
+      'Competition from car washes and other detailers',
+      'Scheduling and route optimization',
+    ],
+    successTips: [
+      'Focus on quality over speed—word of mouth is everything',
+      'Take professional before/after photos for marketing',
+      'Offer subscription packages for recurring revenue',
+      'Target busy professionals who value convenience',
+      'Consider adding services like ceramic coating or paint protection',
+      'Partner with local businesses for fleet accounts',
+    ],
+    estimatedInvestment: '$3,000 - $10,000',
+    timeToProfit: '1-3 months',
   },
   {
     id: 'content-creation',
@@ -69,5 +253,45 @@ export const businessIdeas: BusinessIdea[] = [
     startupCost: 'low',
     profitPotential: 'high',
     category: 'online',
+    overview: `Content creation involves building an audience by consistently publishing valuable, entertaining, or educational content on platforms like YouTube, TikTok, Instagram, podcasts, or blogs. Once you've built an audience, you can monetize through advertising revenue, brand sponsorships, affiliate marketing, merchandise, courses, and more.
+
+While the barrier to entry is low, success requires consistency, patience, and genuine value creation. The most successful creators find a unique angle, stay authentic, and treat content creation as a serious business from day one.`,
+    gettingStarted: [
+      'Choose your primary platform based on your strengths',
+      'Define your niche and target audience',
+      'Create a content strategy and posting schedule',
+      'Invest in basic equipment (camera, microphone, lighting)',
+      'Learn the basics of editing and production',
+      'Study successful creators in your niche',
+      'Start publishing consistently, even if quality is imperfect',
+      'Engage with your audience and build community',
+    ],
+    keyRequirements: [
+      'Content creation skills (writing, speaking, or on-camera presence)',
+      'Basic equipment (varies by platform) - $500-2,000',
+      'Editing software and skills',
+      'Consistent time commitment (10-20+ hours/week)',
+      'Patience and long-term mindset',
+      'Understanding of platform algorithms and best practices',
+    ],
+    potentialChallenges: [
+      'Building an audience takes significant time (6-24 months)',
+      'Algorithm changes can impact reach overnight',
+      'Burnout from constant content demands',
+      'Dealing with negative comments and criticism',
+      'Income instability, especially early on',
+      'Privacy concerns from public presence',
+    ],
+    successTips: [
+      'Focus on providing genuine value, not chasing virality',
+      'Be consistent—posting schedule matters more than perfection',
+      'Engage authentically with your community',
+      'Diversify income streams beyond ad revenue',
+      'Repurpose content across multiple platforms',
+      'Treat it as a business from day one with analytics and strategy',
+      'Collaborate with other creators to cross-promote',
+    ],
+    estimatedInvestment: '$500 - $3,000',
+    timeToProfit: '6-18 months',
   },
 ];

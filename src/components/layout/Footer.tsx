@@ -3,47 +3,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
 
-const footerColumns = [
-  {
-    title: 'Software Reviews',
-    links: [
-      { label: 'CRM Software', href: '#' },
-      { label: 'Email Marketing', href: '#' },
-      { label: 'Project Management', href: '#' },
-      { label: 'Analytics', href: '#' },
-      { label: 'Accounting', href: '#' },
-      { label: 'E-commerce', href: '#' },
-    ],
-  },
-  {
-    title: 'Financial Reviews',
-    links: [
-      { label: 'Credit Cards', href: '#' },
-      { label: 'Business Loans', href: '#' },
-      { label: 'Insurance', href: '#' },
-      { label: 'Payment Processing', href: '#' },
-    ],
-  },
-  {
-    title: 'Business Ideas',
-    links: [
-      { label: 'Online Businesses', href: '#' },
-      { label: 'Brick-and-Mortar', href: '#' },
-      { label: 'Franchises', href: '#' },
-      { label: 'Side Hustles', href: '#' },
-    ],
-  },
-  {
-    title: 'Company',
-    links: [
-      { label: 'About Us', href: '#' },
-      { label: 'Contact', href: '#' },
-      { label: 'Privacy Policy', href: '#' },
-      { label: 'Terms of Service', href: '#' },
-    ],
-  },
-];
-
 const socialLinks = [
   {
     name: 'Facebook',
@@ -78,57 +37,34 @@ export function Footer() {
   return (
     <footer className="bg-[var(--bg-secondary)] border-t border-[var(--border)]">
       {/* Main Footer */}
-      <div className="container mx-auto px-4 md:px-6 py-16">
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8 lg:gap-12">
-          {/* Brand Column */}
-          <div className="col-span-2 md:col-span-3 lg:col-span-1">
-            <Link href="/" className="flex items-center mb-4">
-              <Image
-                src="/images/luminwise-logo.webp"
-                alt="Luminwise"
-                width={120}
-                height={32}
-                className="h-8 w-auto"
-              />
-            </Link>
-            <p className="text-sm text-[var(--text-secondary)] mb-6 max-w-xs">
-              Making business decisions easy with expert software reviews and recommendations.
-            </p>
-            {/* Social Links */}
-            <div className="flex items-center gap-3">
-              {socialLinks.map((social) => (
-                <a
-                  key={social.name}
-                  href={social.href}
-                  className="w-10 h-10 flex items-center justify-center rounded-lg text-[var(--text-muted)] hover:text-[var(--accent)] hover:bg-[var(--accent-muted)] transition-colors"
-                  aria-label={social.name}
-                >
-                  {social.icon}
-                </a>
-              ))}
-            </div>
+      <div className="container mx-auto px-4 md:px-6 py-12">
+        <div className="flex flex-col items-center text-center">
+          {/* Brand */}
+          <Link href="/" className="flex items-center mb-4">
+            <Image
+              src="/images/luminwise-logo.webp"
+              alt="Luminwise"
+              width={120}
+              height={32}
+              className="h-8 w-auto"
+            />
+          </Link>
+          <p className="text-sm text-[var(--text-secondary)] mb-6 max-w-md">
+            Making business decisions easy with expert software reviews and recommendations.
+          </p>
+          {/* Social Links */}
+          <div className="flex items-center gap-3">
+            {socialLinks.map((social) => (
+              <a
+                key={social.name}
+                href={social.href}
+                className="w-10 h-10 flex items-center justify-center rounded-lg text-[var(--text-muted)] hover:text-[var(--accent)] hover:bg-[var(--accent-muted)] transition-colors"
+                aria-label={social.name}
+              >
+                {social.icon}
+              </a>
+            ))}
           </div>
-
-          {/* Link Columns */}
-          {footerColumns.map((column) => (
-            <div key={column.title}>
-              <h3 className="text-xs font-semibold text-[var(--accent)] uppercase tracking-wider mb-4 font-mono">
-                {column.title}
-              </h3>
-              <ul className="flex flex-col gap-2.5">
-                {column.links.map((link) => (
-                  <li key={link.label}>
-                    <Link
-                      href={link.href}
-                      className="text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
-                    >
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
         </div>
       </div>
 

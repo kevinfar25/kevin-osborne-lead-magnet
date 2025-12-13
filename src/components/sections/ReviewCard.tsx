@@ -31,8 +31,10 @@ function formatCategory(category: string): string {
  * Uses glass-card styling with hover effects per the dark obsidian theme.
  */
 export function ReviewCard({ review, variant, className = '' }: ReviewCardProps) {
-  // Determine the detail page URL (placeholder for now)
-  const detailHref = '#';
+  // Determine the detail page URL based on variant
+  const detailHref = variant === 'software'
+    ? `/reviews/software/${review.slug}`
+    : `/reviews/financial/${review.slug}`;
 
   return (
     <Link

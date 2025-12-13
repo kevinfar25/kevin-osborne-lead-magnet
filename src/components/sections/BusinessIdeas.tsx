@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { businessIdeas } from '@/config/business-ideas';
 import type { BusinessIdea, DifficultyLevel, CostLevel } from '@/types/reviews';
 import { Section, SectionHeader } from '@/components/layout/Section';
@@ -46,9 +47,12 @@ function formatLevel(level: string): string {
  */
 function BusinessIdeaCard({ idea }: { idea: BusinessIdea }) {
   return (
-    <article className="glass-card rounded-xl p-6 transition-all duration-300 hover:border-[var(--border-hover)] hover:transform hover:-translate-y-1">
+    <Link
+      href={`/blog/business-ideas/${idea.slug}`}
+      className="block glass-card rounded-xl p-6 transition-all duration-300 hover:border-[var(--border-hover)] hover:transform hover:-translate-y-1 hover:shadow-[0_8px_40px_rgba(0,212,170,0.15)] group"
+    >
       {/* Title */}
-      <h3 className="text-xl font-bold text-[var(--text-primary)] mb-3">
+      <h3 className="text-xl font-bold text-[var(--text-primary)] mb-3 group-hover:text-[var(--accent)] transition-colors">
         {idea.title}
       </h3>
 
@@ -84,7 +88,27 @@ function BusinessIdeaCard({ idea }: { idea: BusinessIdea }) {
           </span>
         </div>
       </div>
-    </article>
+
+      {/* Read More CTA */}
+      <div className="mt-4 pt-4 border-t border-[var(--border)]">
+        <span className="inline-flex items-center gap-1 text-sm font-medium text-[var(--accent)] group-hover:underline">
+          Read More
+          <svg
+            className="w-4 h-4 transition-transform group-hover:translate-x-0.5"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            strokeWidth={2}
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              d="M9 5l7 7-7 7"
+            />
+          </svg>
+        </span>
+      </div>
+    </Link>
   );
 }
 
