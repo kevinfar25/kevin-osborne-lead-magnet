@@ -1,14 +1,4 @@
-export interface BlogPost {
-  slug: string;
-  title: string;
-  excerpt: string;
-  category: 'software-reviews';
-  author: string;
-  publishedAt: string;
-  readTime: string;
-  image: string;
-  content: string;
-}
+import type { BlogPost } from '@/types/blog';
 
 export const post: BlogPost = {
   slug: 'hubspot-crm-review',

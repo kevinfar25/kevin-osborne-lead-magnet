@@ -98,36 +98,29 @@ export default async function ReportPage({ params }: PageProps) {
       {/* Track report view */}
       <TrackReportView leadId={lead.id} />
 
-      <main className="min-h-screen bg-mesh pt-20">
-        {/* Report header bar below main nav */}
-        <div
-          className="border-b border-[var(--border)]"
-          style={{ backgroundColor: '#12121a' }}
-        >
-          <div className="container mx-auto px-4 py-4">
-            <div className="flex items-center justify-between">
-              <div>
-                <h1 className="text-xl font-bold" style={{ color: '#f4f4f5' }}>
-                  Your Tech Stack Report
-                </h1>
-                <p className="text-sm" style={{ color: '#a1a1aa' }}>
-                  Generated {new Date(lead.createdAt).toLocaleDateString()}
-                </p>
-              </div>
-              <div className="flex gap-2">
-                <PrintButton />
-                <ShareButton />
-                <DownloadPDFButton />
-              </div>
-            </div>
-          </div>
-        </div>
-
+      <main className="min-h-screen bg-mesh pt-24">
         {/* Report Content */}
         <div className="container mx-auto px-4 py-8">
           <div className="max-w-4xl mx-auto">
-            {/* Report HTML */}
+            {/* Report Card with Header */}
             <div className="glass-card mb-8">
+              {/* Header inside the card */}
+              <div className="px-6 py-4 border-b border-[var(--border)] flex items-center justify-between">
+                <div>
+                  <h1 className="text-xl font-bold text-white">
+                    Your Tech Stack Report
+                  </h1>
+                  <p className="text-sm text-gray-400">
+                    Generated {new Date(lead.createdAt).toLocaleDateString()}
+                  </p>
+                </div>
+                <div className="flex gap-2">
+                  <PrintButton />
+                  <ShareButton />
+                  <DownloadPDFButton />
+                </div>
+              </div>
+              {/* Report Content */}
               <div
                 className={styles.reportContent}
                 dangerouslySetInnerHTML={{

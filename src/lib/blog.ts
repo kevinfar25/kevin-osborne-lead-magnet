@@ -3,20 +3,8 @@
  * Handles blog post data retrieval and manipulation
  */
 
-export type BlogCategory = 'software-reviews' | 'financial-reviews' | 'business-ideas';
-
-export interface BlogPost {
-  slug: string;
-  title: string;
-  excerpt: string;
-  content: string;
-  category: BlogCategory;
-  author: string;
-  publishedAt: string;
-  image?: string;
-  tags?: string[];
-  readTime?: string;
-}
+export type { BlogCategory, BlogPost } from '@/types/blog';
+import type { BlogCategory, BlogPost } from '@/types/blog';
 
 export interface CategoryInfo {
   slug: BlogCategory;

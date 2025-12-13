@@ -2,7 +2,7 @@
  * Blog posts data - aggregated from all categories
  */
 
-import type { BlogPost } from '@/lib/blog';
+import type { BlogPost } from '@/types/blog';
 import { softwareReviewPosts } from './software-reviews';
 import { financialReviewsPosts } from './financial-reviews';
 import { businessIdeasPosts } from './business-ideas';

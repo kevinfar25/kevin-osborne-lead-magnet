@@ -33,7 +33,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="dark">
-      <body className={`${jakarta.variable} ${jetbrains.variable} font-sans antialiased`}>
+      <body className={`${jakarta.variable} ${jetbrains.variable} font-sans antialiased bg-[#07070a]`}>
         <Header />
         {children}
         <Footer />

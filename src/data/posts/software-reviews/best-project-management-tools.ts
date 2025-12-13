@@ -1,4 +1,4 @@
-import type { BlogPost } from './hubspot-crm-review';
+import type { BlogPost } from '@/types/blog';
 
 export const post: BlogPost = {
   slug: 'best-project-management-tools',
