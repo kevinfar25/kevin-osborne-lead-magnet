@@ -2,6 +2,10 @@
 @tailwind components;
 @tailwind utilities;
 
+html {
+  background: #07070a;
+}
+
 :root {
   /* Dark obsidian theme */
   --bg-primary: #07070a;

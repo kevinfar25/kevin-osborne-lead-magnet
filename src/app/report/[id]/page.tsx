@@ -46,9 +46,9 @@ export default async function ReportPage({ params }: PageProps) {
   // If report is not completed yet, show waiting message
   if (lead.status !== 'COMPLETED' || !lead.report) {
     return (
-      <main className="min-h-screen bg-mesh pt-20">
-        <div className="container mx-auto px-4 py-12">
-          <div className="max-w-2xl mx-auto">
+      <main className="min-h-screen pt-20" style={{ background: '#07070a' }}>
+        <div className="container mx-auto px-4 py-12" style={{ background: '#07070a' }}>
+          <div className="max-w-2xl mx-auto" style={{ background: '#07070a' }}>
             <div className="glass-card p-8">
               <div className="text-center py-12">
                 <div className="text-[var(--accent)] mb-4">
@@ -98,10 +98,10 @@ export default async function ReportPage({ params }: PageProps) {
       {/* Track report view */}
       <TrackReportView leadId={lead.id} />
 
-      <main className="min-h-screen bg-mesh pt-24">
+      <main className="min-h-screen pt-24" style={{ background: '#07070a' }}>
         {/* Report Content */}
-        <div className="container mx-auto px-4 py-8">
-          <div className="max-w-4xl mx-auto">
+        <div className="container mx-auto px-4 py-8" style={{ background: '#07070a' }}>
+          <div className="max-w-4xl mx-auto" style={{ background: '#07070a' }}>
             {/* Report Card with Header */}
             <div className="glass-card mb-8">
               {/* Header inside the card */}

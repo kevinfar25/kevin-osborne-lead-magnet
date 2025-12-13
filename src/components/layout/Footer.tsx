@@ -37,7 +37,7 @@ export function Footer() {
   return (
     <footer className="bg-[var(--bg-secondary)] border-t border-[var(--border)]">
       {/* Main Footer */}
-      <div className="container mx-auto px-4 md:px-6 py-12">
+      <div className="container mx-auto px-4 md:px-6 py-12" style={{ backgroundColor: 'transparent' }}>
         <div className="flex flex-col items-center text-center">
           {/* Brand */}
           <Link href="/" className="flex items-center mb-4">
@@ -70,7 +70,7 @@ export function Footer() {
 
       {/* Bottom Bar */}
       <div className="border-t border-[var(--border)]">
-        <div className="container mx-auto px-4 md:px-6 py-6">
+        <div className="container mx-auto px-4 md:px-6 py-6" style={{ backgroundColor: 'transparent' }}>
           <div className="flex flex-col md:flex-row items-center justify-between gap-4">
             <p className="text-xs text-[var(--text-muted)]">
               &copy; {new Date().getFullYear()} Luminwise. All rights reserved.
