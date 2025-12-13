@@ -132,7 +132,7 @@ FORMATTING REQUIREMENTS:
 - Avoid generic advice - be specific to their situation
 - Focus on practical, implementable solutions
 
-Generate the complete HTML report now:`;
+CRITICAL: Output ONLY the HTML report. Do NOT include any introductory text like "Here's the report" or "I'll generate..." or any closing remarks like "This report provides...". Start directly with the HTML and end with the closing HTML tag. No commentary, no explanations, just the raw HTML report.`;
 }
 
 /**
