@@ -12,10 +12,10 @@ export interface BlogPost {
   content: string;
   category: BlogCategory;
   author: string;
-  date: string;
+  publishedAt: string;
   image?: string;
   tags?: string[];
-  readTime?: number;
+  readTime?: string;
 }
 
 export interface CategoryInfo {

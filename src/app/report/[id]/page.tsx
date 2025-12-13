@@ -100,14 +100,17 @@ export default async function ReportPage({ params }: PageProps) {
 
       <main className="min-h-screen bg-mesh pt-20">
         {/* Report header bar below main nav */}
-        <header className="bg-[var(--bg-card)] border-b border-[var(--border)]">
+        <div
+          className="border-b border-[var(--border)]"
+          style={{ backgroundColor: '#12121a' }}
+        >
           <div className="container mx-auto px-4 py-4">
             <div className="flex items-center justify-between">
               <div>
-                <h1 className="text-xl font-bold text-[var(--text-primary)]">
+                <h1 className="text-xl font-bold" style={{ color: '#f4f4f5' }}>
                   Your Tech Stack Report
                 </h1>
-                <p className="text-sm text-[var(--text-secondary)]">
+                <p className="text-sm" style={{ color: '#a1a1aa' }}>
                   Generated {new Date(lead.createdAt).toLocaleDateString()}
                 </p>
               </div>
@@ -118,7 +121,7 @@ export default async function ReportPage({ params }: PageProps) {
               </div>
             </div>
           </div>
-        </header>
+        </div>
 
         {/* Report Content */}
         <div className="container mx-auto px-4 py-8">
