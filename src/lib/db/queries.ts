@@ -1,6 +1,6 @@
 import prisma from './client';
 
-// Status constants (SQLite doesn't support enums)
+// Status constants
 export const LeadStatus = {
   PENDING: 'PENDING',
   ANALYZING: 'ANALYZING',
@@ -53,7 +53,7 @@ export async function createLead(data: CreateLeadData): Promise<Lead> {
     data: {
       email: data.email,
       website: data.website,
-      quizAnswers: JSON.stringify(data.quizAnswers),
+      quizAnswers: data.quizAnswers,
       ipAddress: data.ipAddress,
       userAgent: data.userAgent,
       referrer: data.referrer,
@@ -63,8 +63,8 @@ export async function createLead(data: CreateLeadData): Promise<Lead> {
 
   return {
     ...lead,
-    quizAnswers: JSON.parse(lead.quizAnswers),
-    techStack: lead.techStack ? JSON.parse(lead.techStack) : null,
+    quizAnswers: lead.quizAnswers as Record<string, any>,
+    techStack: lead.techStack as Record<string, any> | null,
   };
 }
 
@@ -75,7 +75,7 @@ export async function updateLead(id: string, data: UpdateLeadData): Promise<Lead
   const lead = await prisma.lead.update({
     where: { id },
     data: {
-      ...(data.techStack !== undefined && { techStack: JSON.stringify(data.techStack) }),
+      ...(data.techStack !== undefined && { techStack: data.techStack }),
       ...(data.report !== undefined && { report: data.report }),
       ...(data.status !== undefined && { status: data.status }),
       ...(data.analyzedAt !== undefined && { analyzedAt: data.analyzedAt }),
@@ -85,8 +85,8 @@ export async function updateLead(id: string, data: UpdateLeadData): Promise<Lead
 
   return {
     ...lead,
-    quizAnswers: JSON.parse(lead.quizAnswers),
-    techStack: lead.techStack ? JSON.parse(lead.techStack) : null,
+    quizAnswers: lead.quizAnswers as Record<string, any>,
+    techStack: lead.techStack as Record<string, any> | null,
   };
 }
 
@@ -102,8 +102,8 @@ export async function getLead(id: string): Promise<Lead | null> {
 
   return {
     ...lead,
-    quizAnswers: JSON.parse(lead.quizAnswers),
-    techStack: lead.techStack ? JSON.parse(lead.techStack) : null,
+    quizAnswers: lead.quizAnswers as Record<string, any>,
+    techStack: lead.techStack as Record<string, any> | null,
   };
 }
 
@@ -120,7 +120,7 @@ export async function getLeadByEmail(email: string): Promise<Lead | null> {
 
   return {
     ...lead,
-    quizAnswers: JSON.parse(lead.quizAnswers),
-    techStack: lead.techStack ? JSON.parse(lead.techStack) : null,
+    quizAnswers: lead.quizAnswers as Record<string, any>,
+    techStack: lead.techStack as Record<string, any> | null,
   };
 }
