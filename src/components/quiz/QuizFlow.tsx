@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { quizQuestions } from '@/config/quiz-questions';
 import { QuizProgress } from './QuizProgress';
 import { QuizQuestion } from './QuizQuestion';
@@ -113,7 +113,7 @@ export function QuizFlow() {
   return (
     <div className="w-full">
       {state === 'questions' && (
-        <div className="bg-white rounded-2xl shadow-xl p-8 border border-slate-200">
+        <div className="glass-card rounded-2xl p-8 md:p-10">
           <QuizProgress current={currentQuestionIndex + 1} total={totalQuestions} />
 
           <QuizQuestion
@@ -127,10 +127,10 @@ export function QuizFlow() {
             <div className="flex justify-center mt-6">
               <button
                 onClick={handleBack}
-                className="text-slate-600 hover:text-slate-900 font-medium flex items-center transition-colors"
+                className="text-[var(--text-secondary)] hover:text-[var(--text-primary)] font-medium flex items-center gap-2 transition-colors"
               >
                 <svg
-                  className="w-5 h-5 mr-1"
+                  className="w-4 h-4"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
@@ -154,18 +154,18 @@ export function QuizFlow() {
           <LeadCaptureForm onSubmit={handleLeadCapture} isLoading={false} />
 
           {error && (
-            <div className="mt-4 p-4 bg-red-50 border border-red-200 rounded-lg">
-              <p className="text-red-800 text-center">{error}</p>
+            <div className="mt-4 p-4 bg-red-500/10 border border-red-500/30 rounded-xl">
+              <p className="text-red-400 text-center text-sm">{error}</p>
             </div>
           )}
 
           <div className="flex justify-center mt-6">
             <button
               onClick={() => setState('questions')}
-              className="text-slate-600 hover:text-slate-900 font-medium flex items-center transition-colors"
+              className="text-[var(--text-secondary)] hover:text-[var(--text-primary)] font-medium flex items-center gap-2 transition-colors"
             >
               <svg
-                className="w-5 h-5 mr-1"
+                className="w-4 h-4"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -184,42 +184,23 @@ export function QuizFlow() {
       )}
 
       {state === 'processing' && (
-        <div className="bg-white rounded-2xl shadow-xl p-12 border border-slate-200 text-center">
+        <div className="glass-card rounded-2xl p-12 text-center">
           <div className="flex flex-col items-center">
-            <div className="mb-6">
-              <svg
-                className="animate-spin h-16 w-16 text-blue-600"
-                xmlns="http://www.w3.org/2000/svg"
-                fill="none"
-                viewBox="0 0 24 24"
-              >
-                <circle
-                  className="opacity-25"
-                  cx="12"
-                  cy="12"
-                  r="10"
-                  stroke="currentColor"
-                  strokeWidth="4"
-                />
-                <path
-                  className="opacity-75"
-                  fill="currentColor"
-                  d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-                />
-              </svg>
+            <div className="mb-8">
+              <div className="w-16 h-16 rounded-full border-2 border-[var(--accent)] border-t-transparent animate-spin" />
             </div>
 
-            <h2 className="text-2xl font-bold text-slate-900 mb-3">
+            <h2 className="text-2xl md:text-3xl font-bold text-[var(--text-primary)] mb-3">
               Analyzing Your Responses
             </h2>
-            <p className="text-slate-600 max-w-md mb-6">
+            <p className="text-[var(--text-secondary)] max-w-md mb-8">
               We&apos;re creating your personalized marketing tech stack report. This will only take a moment...
             </p>
 
-            <div className="space-y-2 text-sm text-slate-500">
-              <div className="flex items-center justify-center">
+            <div className="flex flex-col gap-3 text-sm">
+              <div className="flex items-center gap-3 text-[var(--text-secondary)]">
                 <svg
-                  className="w-5 h-5 mr-2 text-green-500"
+                  className="w-5 h-5 text-[var(--accent)]"
                   fill="currentColor"
                   viewBox="0 0 20 20"
                 >
@@ -231,9 +212,9 @@ export function QuizFlow() {
                 </svg>
                 Analyzing your business profile
               </div>
-              <div className="flex items-center justify-center">
+              <div className="flex items-center gap-3 text-[var(--text-secondary)]">
                 <svg
-                  className="w-5 h-5 mr-2 text-green-500"
+                  className="w-5 h-5 text-[var(--accent)]"
                   fill="currentColor"
                   viewBox="0 0 20 20"
                 >
@@ -245,8 +226,8 @@ export function QuizFlow() {
                 </svg>
                 Matching tools to your needs
               </div>
-              <div className="flex items-center justify-center">
-                <div className="w-5 h-5 mr-2 border-2 border-slate-300 rounded-full animate-pulse" />
+              <div className="flex items-center gap-3 text-[var(--text-muted)]">
+                <div className="w-5 h-5 rounded-full border-2 border-[var(--text-muted)] border-t-transparent animate-spin" />
                 Generating recommendations
               </div>
             </div>
@@ -255,11 +236,11 @@ export function QuizFlow() {
       )}
 
       {state === 'complete' && reportUrl && (
-        <div className="bg-white rounded-2xl shadow-xl p-12 border border-slate-200 text-center">
-          <div className="mb-6 flex justify-center">
-            <div className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center">
+        <div className="glass-card rounded-2xl p-12 text-center">
+          <div className="mb-8 flex justify-center">
+            <div className="w-20 h-20 rounded-full bg-[var(--accent-muted)] flex items-center justify-center animate-pulse-glow">
               <svg
-                className="w-10 h-10 text-green-600"
+                className="w-10 h-10 text-[var(--accent)]"
                 fill="currentColor"
                 viewBox="0 0 20 20"
               >
@@ -272,21 +253,21 @@ export function QuizFlow() {
             </div>
           </div>
 
-          <h2 className="text-3xl font-bold text-slate-900 mb-3">
+          <h2 className="text-3xl md:text-4xl font-bold text-[var(--text-primary)] mb-4">
             Your Report is Ready!
           </h2>
-          <p className="text-slate-600 mb-8 max-w-md mx-auto">
+          <p className="text-[var(--text-secondary)] mb-10 max-w-md mx-auto">
             We&apos;ve analyzed your responses and created a personalized marketing tech stack report just for you.
           </p>
 
           <a
             href={reportUrl}
-            className="inline-block px-8 py-4 bg-blue-600 text-white font-bold text-lg rounded-lg shadow-lg hover:bg-blue-700 transition-all duration-200 transform hover:scale-105"
+            className="btn-accent inline-block px-10 py-4 rounded-xl text-lg"
           >
             View Your Report
           </a>
 
-          <p className="text-sm text-slate-500 mt-6">
+          <p className="text-sm text-[var(--text-muted)] mt-8">
             A copy has also been sent to your email
           </p>
         </div>

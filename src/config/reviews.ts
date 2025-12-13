@@ -1,0 +1,251 @@
+import type { SoftwareReview, FinancialReview } from '@/types/reviews';
+
+/**
+ * Mock software review data for B2B software tools
+ */
+export const softwareReviews: SoftwareReview[] = [
+  {
+    id: 'hubspot-crm',
+    name: 'HubSpot CRM',
+    slug: 'hubspot-crm',
+    logo: '/images/logos/hubspot.svg',
+    rating: 4.8,
+    reviewCount: 12847,
+    description:
+      'HubSpot CRM is a powerful, free customer relationship management platform that helps businesses organize, track, and nurture leads and customers. With robust automation features and seamless integrations, it scales from startups to enterprise.',
+    category: 'crm',
+    pros: [
+      'Free tier with generous features',
+      'Intuitive user interface',
+      'Excellent marketing automation',
+      'Seamless integration with HubSpot ecosystem',
+      'Comprehensive reporting dashboard',
+    ],
+    cons: [
+      'Premium features can be expensive',
+      'Steep learning curve for advanced features',
+      'Limited customization in free tier',
+    ],
+    pricing: 'Free - $1,200/month',
+    affiliateUrl: 'https://www.hubspot.com/products/crm',
+    badge: 'editors-choice',
+  },
+  {
+    id: 'mailchimp',
+    name: 'Mailchimp',
+    slug: 'mailchimp',
+    logo: '/images/logos/mailchimp.svg',
+    rating: 4.5,
+    reviewCount: 9234,
+    description:
+      'Mailchimp is an all-in-one marketing platform that helps small businesses grow through email marketing, automation, and audience insights. Known for its user-friendly drag-and-drop editor and extensive template library.',
+    category: 'email',
+    pros: [
+      'Easy-to-use drag-and-drop editor',
+      'Generous free tier for starters',
+      'Excellent email templates',
+      'Built-in landing page builder',
+      'Advanced segmentation options',
+    ],
+    cons: [
+      'Pricing increases quickly with list size',
+      'Limited automation in lower tiers',
+      'Customer support can be slow',
+    ],
+    pricing: 'Free - $350/month',
+    affiliateUrl: 'https://mailchimp.com',
+    badge: 'best-value',
+  },
+  {
+    id: 'asana',
+    name: 'Asana',
+    slug: 'asana',
+    logo: '/images/logos/asana.svg',
+    rating: 4.6,
+    reviewCount: 7891,
+    description:
+      'Asana is a leading project management tool designed to help teams organize, track, and manage their work. With multiple view options including list, board, and timeline, it adapts to any workflow or project size.',
+    category: 'project',
+    pros: [
+      'Multiple project views (list, board, timeline)',
+      'Powerful workflow automation',
+      'Excellent team collaboration features',
+      'Robust integrations ecosystem',
+      'Clean, intuitive interface',
+    ],
+    cons: [
+      'Can feel overwhelming for simple projects',
+      'Advanced features require premium plans',
+      'Mobile app has limited functionality',
+    ],
+    pricing: 'Free - $24.99/user/month',
+    affiliateUrl: 'https://asana.com',
+    badge: 'top-rated',
+  },
+  {
+    id: 'google-analytics',
+    name: 'Google Analytics',
+    slug: 'google-analytics',
+    logo: '/images/logos/google-analytics.svg',
+    rating: 4.7,
+    reviewCount: 15432,
+    description:
+      'Google Analytics is the industry-standard web analytics platform that provides comprehensive insights into website traffic, user behavior, and conversion tracking. Essential for data-driven marketing decisions.',
+    category: 'analytics',
+    pros: [
+      'Free for most use cases',
+      'Deep integration with Google ecosystem',
+      'Comprehensive traffic analysis',
+      'Advanced audience segmentation',
+      'Real-time reporting',
+    ],
+    cons: [
+      'Steep learning curve for beginners',
+      'GA4 transition has frustrated many users',
+      'Data sampling in free tier',
+    ],
+    pricing: 'Free - Enterprise pricing available',
+    affiliateUrl: 'https://analytics.google.com',
+  },
+  {
+    id: 'quickbooks',
+    name: 'QuickBooks Online',
+    slug: 'quickbooks-online',
+    logo: '/images/logos/quickbooks.svg',
+    rating: 4.4,
+    reviewCount: 11256,
+    description:
+      'QuickBooks Online is the leading cloud-based accounting software for small to medium businesses. It simplifies invoicing, expense tracking, payroll, and tax preparation with powerful automation features.',
+    category: 'accounting',
+    pros: [
+      'Industry-standard accounting solution',
+      'Excellent invoicing features',
+      'Bank feed integration',
+      'Comprehensive reporting',
+      'Strong third-party app ecosystem',
+    ],
+    cons: [
+      'Monthly costs add up quickly',
+      'Customer support quality varies',
+      'Some features require add-on subscriptions',
+    ],
+    pricing: '$30 - $200/month',
+    affiliateUrl: 'https://quickbooks.intuit.com',
+    badge: 'editors-choice',
+  },
+  {
+    id: 'shopify',
+    name: 'Shopify',
+    slug: 'shopify',
+    logo: '/images/logos/shopify.svg',
+    rating: 4.6,
+    reviewCount: 18934,
+    description:
+      'Shopify is the leading e-commerce platform that enables businesses to create, customize, and manage online stores. With built-in payment processing, shipping, and marketing tools, it provides everything needed to sell online.',
+    category: 'ecommerce',
+    pros: [
+      'Easy store setup and management',
+      'Thousands of apps and themes',
+      'Built-in payment processing',
+      'Excellent mobile experience',
+      '24/7 customer support',
+    ],
+    cons: [
+      'Transaction fees unless using Shopify Payments',
+      'Monthly costs can be high for small sellers',
+      'Limited customization without coding',
+    ],
+    pricing: '$29 - $299/month',
+    affiliateUrl: 'https://www.shopify.com',
+    badge: 'top-rated',
+  },
+];
+
+/**
+ * Mock financial product review data
+ */
+export const financialReviews: FinancialReview[] = [
+  {
+    id: 'chase-ink-business',
+    name: 'Chase Ink Business Preferred',
+    slug: 'chase-ink-business-preferred',
+    logo: '/images/logos/chase.svg',
+    rating: 4.7,
+    reviewCount: 5678,
+    description:
+      'The Chase Ink Business Preferred is a premium business credit card offering exceptional rewards on travel and business purchases. With a generous sign-up bonus and valuable travel protections, it is ideal for businesses with significant monthly spend.',
+    category: 'credit-cards',
+    features: [
+      '3X points on travel, shipping, internet, cable, phone services',
+      '100,000 point sign-up bonus after $15,000 spend',
+      'Points worth 25% more when redeemed for travel',
+      'Cell phone protection up to $600',
+      'No foreign transaction fees',
+      'Trip cancellation and interruption insurance',
+    ],
+    affiliateUrl: 'https://creditcards.chase.com/business-credit-cards/ink/business-preferred',
+    badge: 'editors-choice',
+  },
+  {
+    id: 'amex-blue-business',
+    name: 'American Express Blue Business Plus',
+    slug: 'amex-blue-business-plus',
+    logo: '/images/logos/amex.svg',
+    rating: 4.5,
+    reviewCount: 4321,
+    description:
+      'The American Express Blue Business Plus offers straightforward rewards with 2X points on all purchases up to $50,000 per year. With no annual fee and a flexible spending limit, it is perfect for growing businesses.',
+    category: 'credit-cards',
+    features: [
+      '2X Membership Rewards points on all purchases',
+      'Up to $50,000 in 2X points per year',
+      'No annual fee',
+      'Expanded buying power beyond credit limit',
+      '0% intro APR for 12 months',
+      'Free employee cards',
+    ],
+    affiliateUrl: 'https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-blue-business-plus-credit-card-amex',
+    badge: 'best-value',
+  },
+  {
+    id: 'kabbage',
+    name: 'Kabbage Business Line of Credit',
+    slug: 'kabbage-business-line-of-credit',
+    logo: '/images/logos/kabbage.svg',
+    rating: 4.2,
+    reviewCount: 2987,
+    description:
+      'Kabbage, now part of American Express, offers flexible business lines of credit up to $250,000. With a fast online application and quick funding decisions, it provides accessible capital for small businesses.',
+    category: 'loans',
+    features: [
+      'Lines of credit up to $250,000',
+      'Fast online application process',
+      'Funding decisions in minutes',
+      'Only pay for what you use',
+      'Flexible repayment terms (6, 12, or 18 months)',
+      'No prepayment penalties',
+    ],
+    affiliateUrl: 'https://www.kabbage.com/business-line-of-credit',
+  },
+  {
+    id: 'square',
+    name: 'Square Payment Processing',
+    slug: 'square-payment-processing',
+    logo: '/images/logos/square.svg',
+    rating: 4.6,
+    reviewCount: 8765,
+    description:
+      'Square is an all-in-one payment processing solution that enables businesses to accept payments anywhere. With transparent pricing, free POS software, and robust business tools, it is ideal for retail and service businesses.',
+    category: 'payment',
+    features: [
+      'Flat-rate pricing: 2.6% + 10 cents per swipe',
+      'Free POS software and basic hardware',
+      'Next-day deposits available',
+      'No monthly fees or long-term contracts',
+      'Integrated invoicing and online store',
+      'Robust reporting and analytics',
+    ],
+    affiliateUrl: 'https://squareup.com',
+    badge: 'top-rated',
+  },
+];

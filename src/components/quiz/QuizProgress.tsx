@@ -10,17 +10,18 @@ export function QuizProgress({ current, total }: QuizProgressProps) {
 
   return (
     <div className="w-full mb-8">
-      <div className="flex justify-between items-center mb-2">
-        <span className="text-sm font-medium text-slate-700">
-          Question {current} of {total}
+      <div className="flex justify-between items-center mb-3">
+        <span className="text-sm font-medium text-[var(--text-secondary)]">
+          Question <span className="text-[var(--text-primary)] font-mono">{current}</span> of{' '}
+          <span className="font-mono">{total}</span>
         </span>
-        <span className="text-sm font-medium text-slate-700">
+        <span className="text-sm font-medium text-[var(--accent)] font-mono">
           {Math.round(percentage)}%
         </span>
       </div>
-      <div className="w-full bg-slate-200 rounded-full h-2.5 overflow-hidden">
+      <div className="progress-track w-full rounded-full h-1.5">
         <div
-          className="bg-blue-600 h-full rounded-full transition-all duration-300 ease-out"
+          className="progress-fill h-full rounded-full"
           style={{ width: `${percentage}%` }}
         />
       </div>

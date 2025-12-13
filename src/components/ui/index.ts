@@ -19,3 +19,16 @@ export {
   Skeleton,
   ProgressBar,
 } from './LoadingState';
+
+export {
+  Badge,
+  EditorsChoiceBadge,
+  BestValueBadge,
+  TopRatedBadge,
+  FeaturedBadge,
+  NewBadge,
+} from './Badge';
+export type { BadgeProps, BadgeVariant, BadgeSize } from './Badge';
+
+export { Rating } from './Rating';
+export type { RatingProps, RatingSize } from './Rating';

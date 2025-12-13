@@ -68,23 +68,23 @@ export function LeadCaptureForm({ onSubmit, isLoading }: LeadCaptureFormProps) {
 
   return (
     <div className="w-full max-w-2xl mx-auto">
-      <div className="bg-white rounded-2xl shadow-xl p-8 border border-slate-200">
+      <div className="glass-card rounded-2xl p-8 md:p-10">
         <div className="text-center mb-8">
-          <h2 className="text-3xl font-bold text-slate-900 mb-3">
+          <h2 className="text-2xl md:text-3xl font-bold text-[var(--text-primary)] mb-3">
             Get Your Personalized Report
           </h2>
-          <p className="text-slate-600">
+          <p className="text-[var(--text-secondary)]">
             Enter your details to receive your custom marketing tech stack recommendations
           </p>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-6">
+        <form onSubmit={handleSubmit} className="flex flex-col gap-6">
           <div>
             <label
               htmlFor="email"
-              className="block text-sm font-semibold text-slate-700 mb-2"
+              className="block text-sm font-medium text-[var(--text-secondary)] mb-2"
             >
-              Email Address <span className="text-red-500">*</span>
+              Email Address <span className="text-[var(--accent)]">*</span>
             </label>
             <input
               type="email"
@@ -94,18 +94,16 @@ export function LeadCaptureForm({ onSubmit, isLoading }: LeadCaptureFormProps) {
                 setEmail(e.target.value);
                 if (errors.email) setErrors({ ...errors, email: undefined });
               }}
-              className={`w-full px-4 py-3 rounded-lg border-2 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all ${
-                errors.email
-                  ? 'border-red-300 bg-red-50'
-                  : 'border-slate-300 bg-white'
+              className={`input-field w-full px-4 py-3.5 rounded-xl ${
+                errors.email ? 'border-red-500/50 bg-red-500/5' : ''
               }`}
               placeholder="you@example.com"
               disabled={isLoading}
             />
             {errors.email && (
-              <p className="mt-2 text-sm text-red-600 flex items-center">
+              <p className="mt-2 text-sm text-red-400 flex items-center gap-1.5">
                 <svg
-                  className="w-4 h-4 mr-1"
+                  className="w-4 h-4"
                   fill="currentColor"
                   viewBox="0 0 20 20"
                 >
@@ -123,9 +121,9 @@ export function LeadCaptureForm({ onSubmit, isLoading }: LeadCaptureFormProps) {
           <div>
             <label
               htmlFor="websiteUrl"
-              className="block text-sm font-semibold text-slate-700 mb-2"
+              className="block text-sm font-medium text-[var(--text-secondary)] mb-2"
             >
-              Website URL <span className="text-red-500">*</span>
+              Website URL <span className="text-[var(--accent)]">*</span>
             </label>
             <input
               type="text"
@@ -135,18 +133,16 @@ export function LeadCaptureForm({ onSubmit, isLoading }: LeadCaptureFormProps) {
                 setWebsiteUrl(e.target.value);
                 if (errors.websiteUrl) setErrors({ ...errors, websiteUrl: undefined });
               }}
-              className={`w-full px-4 py-3 rounded-lg border-2 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all ${
-                errors.websiteUrl
-                  ? 'border-red-300 bg-red-50'
-                  : 'border-slate-300 bg-white'
+              className={`input-field w-full px-4 py-3.5 rounded-xl ${
+                errors.websiteUrl ? 'border-red-500/50 bg-red-500/5' : ''
               }`}
               placeholder="www.yourwebsite.com"
               disabled={isLoading}
             />
             {errors.websiteUrl && (
-              <p className="mt-2 text-sm text-red-600 flex items-center">
+              <p className="mt-2 text-sm text-red-400 flex items-center gap-1.5">
                 <svg
-                  className="w-4 h-4 mr-1"
+                  className="w-4 h-4"
                   fill="currentColor"
                   viewBox="0 0 20 20"
                 >
@@ -159,7 +155,7 @@ export function LeadCaptureForm({ onSubmit, isLoading }: LeadCaptureFormProps) {
                 {errors.websiteUrl}
               </p>
             )}
-            <p className="mt-2 text-sm text-slate-500">
+            <p className="mt-2 text-sm text-[var(--text-muted)]">
               We&apos;ll analyze your website to provide more accurate recommendations
             </p>
           </div>
@@ -167,30 +163,11 @@ export function LeadCaptureForm({ onSubmit, isLoading }: LeadCaptureFormProps) {
           <button
             type="submit"
             disabled={isLoading}
-            className="w-full px-6 py-4 bg-blue-600 text-white font-bold text-lg rounded-lg shadow-lg hover:bg-blue-700 disabled:bg-slate-400 disabled:cursor-not-allowed transition-all duration-200 transform hover:scale-105 disabled:transform-none"
+            className="btn-accent w-full py-4 rounded-xl text-base mt-2"
           >
             {isLoading ? (
-              <span className="flex items-center justify-center">
-                <svg
-                  className="animate-spin -ml-1 mr-3 h-5 w-5 text-white"
-                  xmlns="http://www.w3.org/2000/svg"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                >
-                  <circle
-                    className="opacity-25"
-                    cx="12"
-                    cy="12"
-                    r="10"
-                    stroke="currentColor"
-                    strokeWidth="4"
-                  />
-                  <path
-                    className="opacity-75"
-                    fill="currentColor"
-                    d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-                  />
-                </svg>
+              <span className="flex items-center justify-center gap-3">
+                <div className="w-5 h-5 rounded-full border-2 border-[var(--bg-primary)] border-t-transparent animate-spin" />
                 Processing...
               </span>
             ) : (
@@ -198,7 +175,7 @@ export function LeadCaptureForm({ onSubmit, isLoading }: LeadCaptureFormProps) {
             )}
           </button>
 
-          <p className="text-xs text-center text-slate-500">
+          <p className="text-xs text-center text-[var(--text-muted)]">
             Your information is safe and will never be shared
           </p>
         </form>

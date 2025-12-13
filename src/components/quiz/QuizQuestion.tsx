@@ -30,41 +30,40 @@ export function QuizQuestion({
 
   return (
     <div className="w-full max-w-3xl mx-auto">
-      <h2 className="text-2xl font-bold text-slate-900 mb-8 text-center">
+      <h2 className="text-2xl md:text-3xl font-bold text-[var(--text-primary)] mb-8 text-center leading-tight">
         {question}
       </h2>
 
-      <div className="space-y-3 mb-8">
-        {options.map((option) => (
+      <div className="flex flex-col gap-3 mb-8">
+        {options.map((option, index) => (
           <button
             key={option.value}
             onClick={() => handleSelect(option.value)}
-            className={`w-full text-left p-5 rounded-xl border-2 transition-all duration-200 hover:shadow-md ${
-              selected === option.value
-                ? 'border-blue-500 bg-blue-50 shadow-md'
-                : 'border-slate-200 bg-white hover:border-slate-300'
+            className={`option-card w-full text-left p-5 rounded-xl ${
+              selected === option.value ? 'selected' : ''
             }`}
+            style={{ animationDelay: `${index * 0.05}s` }}
           >
-            <div className="flex items-start">
+            <div className="flex items-start gap-4">
               <div className="flex-shrink-0 mt-0.5">
                 <div
-                  className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${
+                  className={`w-5 h-5 rounded-full border-2 flex items-center justify-center transition-all ${
                     selected === option.value
-                      ? 'border-blue-500 bg-blue-500'
-                      : 'border-slate-300 bg-white'
+                      ? 'border-[var(--accent)] bg-[var(--accent)]'
+                      : 'border-[var(--text-muted)]'
                   }`}
                 >
                   {selected === option.value && (
-                    <div className="w-2 h-2 bg-white rounded-full" />
+                    <div className="w-2 h-2 bg-[var(--bg-primary)] rounded-full" />
                   )}
                 </div>
               </div>
-              <div className="ml-4 flex-1">
-                <div className="font-semibold text-slate-900 mb-1">
+              <div className="flex-1">
+                <div className="font-semibold text-[var(--text-primary)] mb-1">
                   {option.label}
                 </div>
                 {option.description && (
-                  <div className="text-sm text-slate-600">
+                  <div className="text-sm text-[var(--text-secondary)]">
                     {option.description}
                   </div>
                 )}
@@ -78,7 +77,7 @@ export function QuizQuestion({
         <button
           onClick={handleSubmit}
           disabled={!selected}
-          className="px-8 py-3 bg-blue-600 text-white font-semibold rounded-lg shadow-md hover:bg-blue-700 disabled:bg-slate-300 disabled:cursor-not-allowed transition-all duration-200 transform hover:scale-105 disabled:transform-none"
+          className="btn-accent px-10 py-3.5 rounded-xl text-base"
         >
           Continue
         </button>

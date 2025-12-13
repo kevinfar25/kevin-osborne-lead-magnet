@@ -1,20 +1,39 @@
-import { QuizFlow } from "@/components/quiz/QuizFlow";
+import {
+  Hero,
+  SocialProof,
+  HowItWorks,
+  ReviewsSection,
+  BusinessIdeas,
+  Testimonials,
+  SecondaryCTA,
+} from '@/components/sections';
+import { softwareReviews, financialReviews } from '@/config/reviews';
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-gradient-to-b from-slate-50 to-white">
-      <div className="container mx-auto px-4 py-12">
-        <header className="text-center mb-12">
-          <h1 className="text-4xl font-bold text-slate-900 mb-4">
-            Discover Your Perfect Marketing Tech Stack
-          </h1>
-          <p className="text-xl text-slate-600 max-w-2xl mx-auto">
-            Answer a few questions and get a personalized report with tool
-            recommendations tailored to your business goals.
-          </p>
-        </header>
-        <QuizFlow />
-      </div>
+    <main>
+      <Hero />
+      <SocialProof />
+      <HowItWorks />
+      <ReviewsSection
+        id="software-reviews"
+        title="Top Software Reviews"
+        subtitle="Expert analysis of the best business software"
+        reviews={softwareReviews}
+        variant="software"
+        showViewAll
+      />
+      <ReviewsSection
+        id="financial-reviews"
+        title="Financial Product Reviews"
+        subtitle="Compare credit cards, loans, and payment solutions"
+        reviews={financialReviews}
+        variant="financial"
+        showViewAll
+      />
+      <BusinessIdeas />
+      <Testimonials />
+      <SecondaryCTA />
     </main>
   );
 }
