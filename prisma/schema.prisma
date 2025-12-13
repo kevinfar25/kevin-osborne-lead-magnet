@@ -1,7 +1,7 @@
 // prisma/schema.prisma
 datasource db {
-  provider = "sqlite"
-  url      = "file:./dev.db"
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
 }
 
 generator client {
@@ -14,10 +14,10 @@ model Lead {
   website       String
 
   // Quiz data
-  quizAnswers   String   // JSON stored as string for SQLite
+  quizAnswers   Json     // Native JSON type for PostgreSQL
 
   // Analysis results
-  techStack     String?  // JSON stored as string for SQLite
+  techStack     Json?    // Native JSON type for PostgreSQL
   report        String?
 
   // Status tracking
@@ -51,7 +51,7 @@ model LeadInteraction {
   lead        Lead     @relation(fields: [leadId], references: [id], onDelete: Cascade)
 
   type        String   // REPORT_VIEWED, REPORT_DOWNLOADED, CTA_CLICKED
-  data        String?  // JSON stored as string for SQLite
+  data        Json?    // Native JSON type for PostgreSQL
 
   createdAt   DateTime @default(now())
 
